@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314110e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23111111' stroke='%23c4a574' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='16' y2='8.5' stroke='%23efe6d4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="description" content="Starting-point guitar rig settings for a Telecaster into a Fender Deluxe Reverb, with a graphic EQ, analog delay, and spring or plate reverb.">
+<meta name="description" content="Starting-point settings for a Telecaster into a Fender Deluxe Reverb.">
 <title>Deluxe Reverb Rig</title>
 <style>
   :root {
@@ -23,13 +23,6 @@
     --amp-label: #d8d2c6;
     --amp-dim: #6a655c;
     --ok: #3f7d5c;
-    --warn: #b56a2b;
-    --danger: #a33d2c;
-    --eq: #3c4636;
-    --eq-face: #cfc6a8;
-    --delay: #2b2d30;
-    --reverb: #2c3a44;
-    --reverb-plate: #3a3238;
     --shadow: 0 10px 28px rgba(0,0,0,.35);
     --radius: 16px;
     --sat: env(safe-area-inset-top, 0px);
@@ -199,15 +192,6 @@
     color: #7a5340;
   }
   .why p { margin: 0; font-size: 15.5px; }
-  .warn-banner {
-    margin-top: 10px;
-    color: #7a3d16;
-    background: #f3d9b8;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 13.5px;
-    font-weight: 650;
-  }
 
   .stack { display: flex; flex-direction: column; gap: 16px; }
 
@@ -233,30 +217,8 @@
     font-size: 12.5px;
     opacity: .75;
   }
-  .bypass {
-    border: 0;
-    border-radius: 999px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    background: #1b1b1b;
-    color: #eee;
-    min-height: 36px;
-  }
-  .bypass.on { background: #d7c07a; color: #1c1712; }
-  .gear.bypassed .pedal-face, .gear.bypassed .eq-face, .gear.bypassed .knob-row {
-    opacity: .45;
-    filter: grayscale(.3);
-  }
 
   .gear.guitar { background: #2a221b; color: var(--paper); }
-  .gear.eq { background: var(--eq); color: var(--eq-face); }
-  .gear.delay { background: var(--delay); color: #f2f2f2; }
-  .gear.reverb { background: var(--reverb); color: #f2f2f2; }
-  .gear.reverb.plate { background: var(--reverb-plate); }
   .gear.amp { background: var(--amp); color: var(--amp-label); border: 1px solid var(--amp-edge); }
 
   .pickup {
@@ -318,87 +280,6 @@
     text-transform: uppercase;
     opacity: .8;
     font-weight: 700;
-  }
-
-  .eq-face {
-    background: var(--eq-face);
-    color: #2a2208;
-    border-radius: 12px;
-    padding: 10px 8px 8px;
-    overflow-x: auto;
-  }
-  .faders {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 4px;
-    min-width: 300px;
-  }
-  .fader {
-    width: 36px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    touch-action: none;
-  }
-  .fader.level { width: 44px; margin-left: 8px; padding-left: 8px; border-left: 1px solid #4a3d10; }
-  .fader .flab { font-size: 10px; font-weight: 800; }
-  .fader .fval { font-size: 11px; font-weight: 700; }
-  .track {
-    position: relative;
-    width: 22px;
-    height: 140px;
-    background: #111;
-    border-radius: 4px;
-    cursor: ns-resize;
-  }
-  .track .ticks {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .cap {
-    position: absolute;
-    left: 50%;
-    width: 28px;
-    height: 16px;
-    margin-left: -14px;
-    margin-top: -8px;
-    background: #222;
-    border: 1px solid #000;
-    border-radius: 4px;
-    box-shadow: inset 0 1px 0 #555;
-  }
-  .cap i {
-    display: block;
-    height: 2px;
-    background: #fff;
-    margin: 6px 3px 0;
-  }
-
-  .type-toggle {
-    display: flex;
-    background: #1b1b1b;
-    border-radius: 999px;
-    padding: 3px;
-    gap: 2px;
-  }
-  .type-toggle button {
-    border: 0;
-    background: transparent;
-    color: #ddd;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  .type-toggle button[aria-pressed="true"] {
-    background: #d7c07a;
-    color: #1c1712;
   }
 
   .channel-toggle {
@@ -543,7 +424,7 @@
     <header class="hero">
       <p class="kicker">Starting points · tweak by ear</p>
       <h1>Deluxe Reverb Rig</h1>
-      <p>Pick a sound, then set a Telecaster, a Fender Deluxe Reverb, and a few common pedals to match. Knobs are live — drag them, save your own presets, and use this as a reference even if you don't have the whole chain in front of you.</p>
+      <p>Pick a sound, then set a Telecaster and a Fender Deluxe Reverb to match. Knobs are live — drag them, save your own presets, and use this as a reference even if you don't have the amp in front of you.</p>
     </header>
 
     <div class="guitar-row">
@@ -556,9 +437,8 @@
     <div class="chain" id="chain" aria-label="Signal chain"></div>
 
     <section class="why">
-      <h2>Why this chain</h2>
+      <h2>Why this sound</h2>
       <p id="why-text"></p>
-      <div class="warn-banner" id="stack-warn" hidden>You're stacking the amp's reverb with a reverb pedal. Turn one of them down.</div>
     </section>
 
     <div class="stack">
@@ -573,45 +453,6 @@
           <div class="blade" id="pickup-switch" role="radiogroup" aria-label="Pickup selector"></div>
         </div>
         <div class="knob-row" id="guitar-knobs"></div>
-      </section>
-
-      <section class="gear eq" id="sec-eq">
-        <div class="head">
-          <div>
-            <h2 class="title">Graphic EQ</h2>
-            <p class="sub">7-band · 100 Hz–6.4 kHz · ±15 dB, plus Level</p>
-          </div>
-          <button class="bypass" id="eq-bypass" type="button">On</button>
-        </div>
-        <div class="eq-face" id="eq-face"></div>
-      </section>
-
-      <section class="gear delay" id="sec-delay">
-        <div class="head">
-          <div>
-            <h2 class="title">Analog delay</h2>
-            <p class="sub">Time, Mix, and Repeats — the three knobs most analog delays share. Clockwise is longer, louder, or more repeats.</p>
-          </div>
-          <button class="bypass" id="delay-bypass" type="button">On</button>
-        </div>
-        <div class="knob-row" id="delay-knobs"></div>
-      </section>
-
-      <section class="gear reverb" id="sec-reverb">
-        <div class="head">
-          <div>
-            <h2 class="title" id="reverb-title">Spring reverb</h2>
-            <p class="sub">Mix, Tone, and Decay — typical controls on a compact reverb pedal.</p>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-            <div class="type-toggle" id="reverb-type" role="radiogroup" aria-label="Reverb type">
-              <button type="button" data-type="spring">Spring</button>
-              <button type="button" data-type="plate">Plate</button>
-            </div>
-            <button class="bypass" id="reverb-bypass" type="button">On</button>
-          </div>
-        </div>
-        <div class="knob-row" id="reverb-knobs"></div>
       </section>
 
       <section class="gear amp" id="sec-amp">
@@ -641,14 +482,12 @@
     <section class="notes">
       <h2>Rules of thumb</h2>
       <ul>
-        <li>Signal order is guitar → graphic EQ → analog delay → reverb pedal → amp. EQ shapes the dry tone first; delay repeats that tone; reverb goes last so the echoes sit in the same space.</li>
-        <li>The Deluxe Reverb's reverb and tremolo live only on the Vibrato channel. The Normal channel is dry, which is when a reverb pedal earns its keep. Don't stack the pedal with the amp's reverb. On this amp the 6G15 spring is clearly audible at Reverb 2, wetter at 3, classic surf drip around 4–5, and very washy from 6 up. Tremolo comes on at Intensity 2; a smooth, deep throb sits around 4–5, and 6–7 is a very deep, choppy throb.</li>
+        <li>Signal order is guitar → amp. The Deluxe Reverb's reverb and tremolo live only on the Vibrato channel. The Normal channel is dry.</li>
+        <li>On this amp the 6G15 spring is clearly audible at Reverb 2, wetter at 3, classic surf drip around 4–5, and very washy from 6 up. Tremolo comes on at Intensity 2; a smooth, deep throb sits around 4–5, and 6–7 is a very deep, choppy throb.</li>
         <li>Fender's tone stack cuts mids, so turning Treble and Bass up mostly adds lows and highs around them. A flatter starting point sits around Treble 2–3 and Bass 1–2. At high volume the amp's own breakup brings the mids back, which is why Treble 10 and Bass 1 can sound mid-forward.</li>
         <li>Set the front-panel volume for the feel you want, then use the rear Output Power switch to set how loud the room gets. Input 1 is full sensitivity; Input 2 is a little quieter and darker (−6 dB).</li>
-        <li>A typical 7-band guitar EQ uses 100 Hz, 200 Hz, 400 Hz, 800 Hz, 1.6 kHz, 3.2 kHz, and 6.4 kHz, each ±15 dB, plus a Level slider with the same range. Prefer cutting a band over boosting it, and keep Level near unity unless you want a solo boost.</li>
-        <li>On an analog delay, Time sets the gap between repeats, Mix is how loud the echo is, and Repeats is how many times it comes back. High Repeats can take off on their own. Many analog delays top out around 300–600 ms, so the longest settings still aren't huge digital echoes.</li>
-        <li>The amp's reverb is a 6G15 spring tank: fuller, splashier, and more classic than a plate. Plate is smoother and denser, which is the sound the amp can't do. Mix is how much you hear, Tone is brighter clockwise, Decay is how long the tail lasts.</li>
-        <li>These are starting points. Every amp, speaker, guitar, and pedal differs, so finish by ear. A digital Deluxe may also respond a little differently from a vintage one, and these Reverb and Vibrato numbers assume the custom v3 6G15 spring and taper firmware.</li>
+        <li>The amp's reverb is a 6G15 spring tank: fuller and splashier, with the drip coming on as soon as you pick. Keep Bass down when the spring is wet so the drip doesn't turn to mud.</li>
+        <li>These are starting points. Every amp, speaker, and guitar differs, so finish by ear. A digital Deluxe may also respond a little differently from a vintage one, and these Reverb and Vibrato numbers assume the custom v3 6G15 spring and taper firmware.</li>
       </ul>
     </section>
     <footer class="site">A public reference page. Custom presets stay in this browser only.</footer>
@@ -675,10 +514,7 @@
 
 <script>
 (function () {
-  const EQ_BANDS = ["100", "200", "400", "800", "1.6k", "3.2k", "6.4k"];
   const STORAGE = "rig-settings.custom.v1";
-  const CLOCK_MIN = 7;
-  const CLOCK_MAX = 17;
 
   const GUITARS = [
     {
@@ -703,15 +539,12 @@
       vibe: "Bright, snappy, sits on top of a band.",
       guitarId: "telecaster",
       guitar: { pickup: "bridge", volume: 10, tone: 10 },
-      eq: { on: true, bands: [-4, -2, 0, 0, 2, 4, 1], level: 1 },
-      delay: { on: true, time: 9, mix: 11, repeats: 8 },
-      reverb: { on: true, type: "spring", mix: 10, tone: 12, decay: 10 },
       amp: {
-        channel: "normal",
-        normal: { volume: 5, treble: 7, bass: 3 },
-        vibrato: null
+        channel: "vibrato",
+        normal: null,
+        vibrato: { volume: 4, treble: 8, bass: 3, reverb: 2, speed: null, intensity: null }
       },
-      why: "EQ first tightens the lows and adds snap, then a short slapback, then a little spring so the echoes sit in the same room. The Normal channel stays dry — it has no reverb of its own, which is why the pedal is last. If the slap gets smeared, turn the reverb Decay or Mix down."
+      why: "Bridge pickup, full guitar volume and tone. Vibrato channel so a little 6G15 spring at Reverb 2 puts a room around the notes. Treble 8 keeps the snap; Bass 3 keeps it tight. Volume 4 stays clean and punchy. For a drier chicken-pickin' sound, switch to the Normal channel."
     },
     {
       id: "sparkly-clean",
@@ -719,15 +552,12 @@
       vibe: "Classic blackface clean with a little room around it.",
       guitarId: "telecaster",
       guitar: { pickup: "middle", volume: 10, tone: 10 },
-      eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-      delay: { on: false, time: 12, mix: 10, repeats: 8 },
-      reverb: { on: false, type: "spring", mix: 10, tone: 12, decay: 10 },
       amp: {
         channel: "vibrato",
         normal: null,
         vibrato: { volume: 3, treble: 6, bass: 4, reverb: 2, speed: null, intensity: null }
       },
-      why: "Stays clean up to about 4 on the volume with single coils. Reverb 2 is a little of the 6G15 spring tank — clearly audible, still a room around the notes rather than a wash. Reverb and tremolo live on the Vibrato channel, so that's the channel for this sound. Leave the reverb pedal off so you aren't stacking two reverbs."
+      why: "Stays clean up to about 4 on the volume with single coils. Reverb 2 is a little of the 6G15 spring tank — clearly audible, still a room around the notes rather than a wash. Reverb and tremolo live on the Vibrato channel, so that's the channel for this sound."
     },
     {
       id: "edge",
@@ -735,15 +565,12 @@
       vibe: "Clean until you dig in, then the notes start to growl.",
       guitarId: "telecaster",
       guitar: { pickup: "middle", volume: 10, tone: 8 },
-      eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-      delay: { on: false, time: 12, mix: 10, repeats: 8 },
-      reverb: { on: false, type: "spring", mix: 10, tone: 12, decay: 10 },
       amp: {
         channel: "vibrato",
         normal: null,
         vibrato: { volume: 5, treble: 6, bass: 3, reverb: 2, speed: null, intensity: null }
       },
-      why: "Volume 5 is right where this amp starts to break up when you pick harder. Bass stays at 3 so it doesn't get flubby. Reverb 2 is a little of the 6G15 spring, no pedals — the amp is the sound. Roll the guitar volume back to 6–7 for a punchy clean without touching the amp."
+      why: "Volume 5 is right where this amp starts to break up when you pick harder. Bass stays at 3 so it doesn't get flubby. Reverb 2 is a little of the 6G15 spring — the amp is the sound. Roll the guitar volume back to 6–7 for a punchy clean without touching the amp."
     },
     {
       id: "crunch",
@@ -751,9 +578,6 @@
       vibe: "Loud, mid-forward, crunchy when you dig in.",
       guitarId: "telecaster",
       guitar: { pickup: "bridge", volume: 10, tone: 10 },
-      eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-      delay: { on: false, time: 12, mix: 10, repeats: 8 },
-      reverb: { on: false, type: "spring", mix: 10, tone: 12, decay: 10 },
       amp: {
         channel: "vibrato",
         normal: null,
@@ -767,15 +591,12 @@
       vibe: "Wet, splashy spring reverb.",
       guitarId: "telecaster",
       guitar: { pickup: "bridge", volume: 10, tone: 10 },
-      eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-      delay: { on: false, time: 12, mix: 10, repeats: 8 },
-      reverb: { on: false, type: "spring", mix: 10, tone: 12, decay: 10 },
       amp: {
         channel: "vibrato",
         normal: null,
         vibrato: { volume: 4, treble: 7, bass: 3, reverb: 5, speed: null, intensity: null }
       },
-      why: "This is the amp's 6G15 spring tank, which is the right tool for surf — fuller and splashier, with the drip coming on as soon as you pick. Classic surf drip sits at Reverb 5; 6 and above gets very washy. Keep Bass low so the drip doesn't turn to mud. Leave the reverb pedal off, and pick hard near the bridge."
+      why: "This is the amp's 6G15 spring tank, which is the right tool for surf — fuller and splashier, with the drip coming on as soon as you pick. Classic surf drip sits at Reverb 5; 6 and above gets very washy. Keep Bass low so the drip doesn't turn to mud. Pick hard near the bridge."
     },
     {
       id: "tremolo",
@@ -783,9 +604,6 @@
       vibe: "Slow, deep throb for moody chords.",
       guitarId: "telecaster",
       guitar: { pickup: "neck", volume: 10, tone: 7 },
-      eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-      delay: { on: false, time: 12, mix: 10, repeats: 8 },
-      reverb: { on: false, type: "spring", mix: 10, tone: 12, decay: 10 },
       amp: {
         channel: "vibrato",
         normal: null,
@@ -794,45 +612,36 @@
       why: "Tremolo — labeled Vibrato on a Deluxe Reverb — is only on this channel. Intensity 5 is a smooth, deep throb; Speed 3 is slow. Intensity 6–7 is a very deep, choppy throb. For a faster pulse, try Speed 6–7 with Intensity 4. Reverb 2 is a little 6G15 spring so the chords don't sound dry. Let chords ring on the neck pickup."
     },
     {
-      id: "ambient-slap",
-      name: "Ambient slapback",
-      vibe: "A short echo with a smoother plate blooming behind it.",
+      id: "warm-neck",
+      name: "Warm neck clean",
+      vibe: "Round, woody neck pickup for blues and jazz.",
       guitarId: "telecaster",
-      guitar: { pickup: "neck", volume: 10, tone: 8 },
-      eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-      delay: { on: true, time: 9, mix: 11, repeats: 8 },
-      reverb: { on: true, type: "plate", mix: 12, tone: 11, decay: 13 },
+      guitar: { pickup: "neck", volume: 10, tone: 7 },
       amp: {
-        channel: "normal",
-        normal: { volume: 4, treble: 6, bass: 4 },
-        vibrato: null
+        channel: "vibrato",
+        normal: null,
+        vibrato: { volume: 3, treble: 4, bass: 5, reverb: 3, speed: null, intensity: null }
       },
-      why: "Normal stays dry so the pedals do the space. A single short slap, then a plate — smoother and denser than the amp's 6G15 spring, which is the sound the amp can't do. Reverb last so the echo sits in the plate. If it's harsh, turn Tone down before you decide; if the slap smears, lower Decay or Mix."
+      why: "Neck pickup with Tone rolled to 7 takes the ice off. Treble 4 and Bass 5 keep it round. Volume 3 stays clean. Reverb 3 is a wetter 6G15 room without turning into surf drip."
     },
     {
       id: "lead",
       name: "Lead",
-      vibe: "A mid boost so solos jump out, with a short echo halo.",
+      vibe: "Bridge pickup, a little more volume and spring so solos sing.",
       guitarId: "telecaster",
       guitar: { pickup: "bridge", volume: 10, tone: 10 },
-      eq: { on: true, bands: [0, 0, 3, 6, 4, 0, -2], level: 3 },
-      delay: { on: true, time: 13, mix: 10, repeats: 10 },
-      reverb: { on: false, type: "plate", mix: 10, tone: 12, decay: 10 },
       amp: {
         channel: "vibrato",
         normal: null,
-        vibrato: { volume: 10, treble: 10, bass: 1, reverb: 2, speed: null, intensity: null }
+        vibrato: { volume: 6, treble: 7, bass: 2, reverb: 3, speed: null, intensity: null }
       },
-      why: "EQ first for a mid-hump that cuts through the band, then a short, modest delay so the notes get a little tail. The amp is the same crunchy rhythm setting, including Reverb 2 on the 6G15 spring. Kick the EQ and delay on for the solo and off for rhythm. Pull 6.4 kHz down further if it gets fizzy, and leave the reverb pedal off so you aren't stacking tails."
+      why: "Volume 6 gives the amp enough gain to sustain without the full crunch of the rhythm setting. Treble 7 keeps the Tele bite without getting ice-picky. Bass 2 keeps it tight. Reverb 3 is a little more 6G15 spring so the notes bloom. Roll the guitar tone back a hair if it gets fizzy."
     }
   ];
 
   const state = {
     guitarId: "telecaster",
     guitar: { pickup: "bridge", volume: 10, tone: 10 },
-    eq: { on: false, bands: [0, 0, 0, 0, 0, 0, 0], level: 0 },
-    delay: { on: false, time: 12, mix: 10, repeats: 8 },
-    reverb: { on: false, type: "spring", mix: 10, tone: 12, decay: 10 },
     amp: {
       channel: "vibrato",
       normal: { volume: 5, treble: 6, bass: 4 },
@@ -846,54 +655,64 @@
   function guitarById(id) { return GUITARS.find((g) => g.id === id) || GUITARS[0]; }
   function builtInById(id) { return PRESETS.find((p) => p.id === id); }
 
+  function ampOnlyCustom(p) {
+    if (!p || typeof p !== "object" || !p.id || !p.amp) return null;
+    return {
+      id: p.id,
+      name: p.name || "Custom",
+      vibe: p.vibe || "Your saved settings.",
+      custom: true,
+      why: p.why || "A custom preset saved in this browser.",
+      guitarId: p.guitarId || "telecaster",
+      guitar: p.guitar || { pickup: "bridge", volume: 10, tone: 10 },
+      amp: p.amp
+    };
+  }
+
   function loadCustoms() {
     try {
       const raw = localStorage.getItem(STORAGE);
       const list = raw ? JSON.parse(raw) : [];
-      return Array.isArray(list) ? list : [];
+      if (!Array.isArray(list)) return [];
+      return list.map(ampOnlyCustom).filter(Boolean);
     } catch {
       return [];
     }
   }
   function saveCustoms(list) {
-    localStorage.setItem(STORAGE, JSON.stringify(list));
+    localStorage.setItem(STORAGE, JSON.stringify(list.map(ampOnlyCustom).filter(Boolean)));
   }
 
   function snapshotFromState() {
     return {
       guitarId: state.guitarId,
       guitar: clone(state.guitar),
-      eq: clone(state.eq),
-      delay: clone(state.delay),
-      reverb: clone(state.reverb),
       amp: clone(state.amp)
     };
   }
 
   function applyPreset(p) {
-    state.guitarId = p.guitarId || "telecaster";
-    state.guitar = clone(p.guitar);
-    state.eq = clone(p.eq);
-    state.delay = clone(p.delay);
-    state.reverb = clone(p.reverb);
+    const amp = (p && p.amp) || {};
+    state.guitarId = (p && p.guitarId) || "telecaster";
+    state.guitar = clone((p && p.guitar) || { pickup: "bridge", volume: 10, tone: 10 });
     state.amp = {
-      channel: p.amp.channel,
-      normal: p.amp.normal ? clone(p.amp.normal) : { volume: 4, treble: 6, bass: 4 },
-      vibrato: p.amp.vibrato
+      channel: amp.channel === "normal" ? "normal" : "vibrato",
+      normal: amp.normal ? clone(amp.normal) : { volume: 4, treble: 6, bass: 4 },
+      vibrato: amp.vibrato
         ? {
-            volume: p.amp.vibrato.volume,
-            treble: p.amp.vibrato.treble,
-            bass: p.amp.vibrato.bass,
-            reverb: p.amp.vibrato.reverb,
-            speed: p.amp.vibrato.speed,
-            intensity: p.amp.vibrato.intensity
+            volume: amp.vibrato.volume,
+            treble: amp.vibrato.treble,
+            bass: amp.vibrato.bass,
+            reverb: amp.vibrato.reverb,
+            speed: amp.vibrato.speed,
+            intensity: amp.vibrato.intensity
           }
         : { volume: 4, treble: 6, bass: 4, reverb: 1, speed: null, intensity: null }
     };
     // Keep unused-channel values present for switching, but remember unused flags via preset when resetting.
-    state._unusedNormal = !p.amp.normal;
-    state._unusedVibrato = !p.amp.vibrato;
-    if (p.amp.vibrato && p.amp.vibrato.speed == null && p.amp.vibrato.intensity == null) {
+    state._unusedNormal = !amp.normal;
+    state._unusedVibrato = !amp.vibrato;
+    if (amp.vibrato && amp.vibrato.speed == null && amp.vibrato.intensity == null) {
       state.amp.vibrato.speed = null;
       state.amp.vibrato.intensity = null;
     }
@@ -916,25 +735,9 @@
     syncChrome();
   }
 
-  function clockLabel(h, minL, maxL) {
-    minL = minL || "MIN";
-    maxL = maxL || "MAX";
-    if (h <= CLOCK_MIN + 0.05) return minL;
-    if (h >= CLOCK_MAX - 0.05) return maxL;
-    const rounded = Math.round(h * 2) / 2;
-    if (rounded === 12) return "noon";
-    const hh = rounded > 12 ? rounded - 12 : rounded;
-    const text = Number.isInteger(hh) ? String(hh) : String(hh);
-    return text + " o'clock";
-  }
-
   function ampLabel(v) {
     if (v == null) return "–";
     return Number.isInteger(v) ? String(v) : String(v);
-  }
-
-  function dbLabel(n) {
-    return n > 0 ? "+" + n : String(n);
   }
 
   // ---------- SVG knobs ----------
@@ -971,26 +774,6 @@
     </svg>`;
   }
 
-  function pedalKnobSVG(clock, minL, maxL) {
-    const size = 64;
-    const c = size / 2;
-    const deg = (clock - 12) * 30;
-    const a = ((deg - 90) * Math.PI) / 180;
-    const minA = ((-150 - 90) * Math.PI) / 180;
-    const maxA = ((150 - 90) * Math.PI) / 180;
-    const x2 = c + Math.cos(a) * 20;
-    const y2 = c + Math.sin(a) * 20;
-    return `<svg viewBox="-12 -2 ${size + 24} ${size + 18}" width="76" height="80" aria-hidden="true">
-      <circle cx="${c}" cy="${c}" r="27" fill="#2a2a2a" stroke="#555" stroke-dasharray="1.5 1.5"/>
-      <circle class="knob-body" cx="${c}" cy="${c}" r="22" fill="#111" stroke="#3c3c3c"/>
-      <line x1="${c}" y1="${c}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="${(c + Math.cos(minA) * 31).toFixed(2)}" cy="${(c + Math.sin(minA) * 31).toFixed(2)}" r="1.8" fill="#ddd"/>
-      <circle cx="${(c + Math.cos(maxA) * 31).toFixed(2)}" cy="${(c + Math.sin(maxA) * 31).toFixed(2)}" r="1.8" fill="#ddd"/>
-      <text x="${(c + Math.cos(minA) * 31).toFixed(2)}" y="${(c + Math.sin(minA) * 31 + 10).toFixed(2)}" text-anchor="middle" font-size="7" font-weight="700" fill="#ddd">${minL || "MIN"}</text>
-      <text x="${(c + Math.cos(maxA) * 31).toFixed(2)}" y="${(c + Math.sin(maxA) * 31 + 10).toFixed(2)}" text-anchor="middle" font-size="7" font-weight="700" fill="#ddd">${maxL || "MAX"}</text>
-    </svg>`;
-  }
-
   function makeDial(opts) {
     const el = document.createElement("div");
     el.className = "dial" + (opts.unused ? " unused" : "");
@@ -1006,12 +789,8 @@
       el.setAttribute("aria-valuemax", opts.max);
       el.setAttribute("aria-valuenow", v == null ? opts.min : v);
       el.setAttribute("aria-disabled", unused ? "true" : "false");
-      const face = opts.kind === "amp" || opts.kind === "guitar"
-        ? skirtKnobSVG(unused ? null : v)
-        : pedalKnobSVG(v, opts.minLabel, opts.maxLabel);
-      const val = opts.kind === "amp" || opts.kind === "guitar"
-        ? (unused ? "–" : ampLabel(v))
-        : clockLabel(v, opts.minLabel, opts.maxLabel);
+      const face = skirtKnobSVG(unused ? null : v);
+      const val = unused ? "–" : ampLabel(v);
       el.innerHTML = face + `<div class="val">${val}</div><div class="lab">${opts.label}</div>`;
     };
     el._render = render;
@@ -1100,79 +879,6 @@
     });
   }
 
-  function makeFader(opts) {
-    const el = document.createElement("div");
-    el.className = "fader" + (opts.level ? " level" : "");
-    const track = document.createElement("div");
-    track.className = "track";
-    track.setAttribute("role", "slider");
-    track.setAttribute("aria-label", opts.label);
-    track.tabIndex = 0;
-    const ticks = document.createElement("div");
-    ticks.className = "ticks";
-    ticks.innerHTML = [-15, -10, -5, 0, 5, 10, 15].map((d) => {
-      const y = ((15 - d) / 30) * 140;
-      return `<div style="position:absolute;left:-8px;top:${y}px;width:6px;height:${d === 0 ? 2 : 1}px;background:#4a3d10"></div>`;
-    }).join("");
-    const cap = document.createElement("div");
-    cap.className = "cap";
-    cap.innerHTML = "<i></i>";
-    track.append(ticks, cap);
-    const lab = document.createElement("div");
-    lab.className = "flab";
-    lab.textContent = opts.label;
-    const val = document.createElement("div");
-    val.className = "fval";
-    el.append(lab, track, val);
-
-    const render = () => {
-      const v = opts.get();
-      const y = ((15 - v) / 30) * 140;
-      cap.style.top = y + "px";
-      val.textContent = dbLabel(v);
-      track.setAttribute("aria-valuemin", -15);
-      track.setAttribute("aria-valuemax", 15);
-      track.setAttribute("aria-valuenow", v);
-    };
-
-    const setFromY = (clientY) => {
-      const r = track.getBoundingClientRect();
-      const t = (clientY - r.top) / r.height;
-      const v = snap(15 - t * 30, -15, 15, 1);
-      opts.set(v);
-      render();
-    };
-
-    track.addEventListener("pointerdown", (ev) => {
-      ev.preventDefault();
-      track.setPointerCapture(ev.pointerId);
-      setFromY(ev.clientY);
-      const move = (e) => setFromY(e.clientY);
-      const up = (e) => {
-        track.releasePointerCapture(e.pointerId);
-        track.removeEventListener("pointermove", move);
-        track.removeEventListener("pointerup", up);
-      };
-      track.addEventListener("pointermove", move);
-      track.addEventListener("pointerup", up);
-    });
-    track.addEventListener("keydown", (ev) => {
-      let v = opts.get();
-      if (ev.key === "ArrowUp" || ev.key === "ArrowRight") v = snap(v + 1, -15, 15, 1);
-      else if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") v = snap(v - 1, -15, 15, 1);
-      else if (ev.key === "Home") v = -15;
-      else if (ev.key === "End") v = 15;
-      else return;
-      ev.preventDefault();
-      opts.set(v);
-      render();
-    });
-
-    el._render = render;
-    render();
-    return el;
-  }
-
   // ---------- UI builders ----------
   function renderGuitarPicks() {
     const root = document.getElementById("guitar-picks");
@@ -1225,9 +931,6 @@
   function renderChain() {
     const items = [
       { label: guitarById(state.guitarId).name, on: true },
-      { label: "Graphic EQ", on: state.eq.on },
-      { label: "Analog delay", on: state.delay.on },
-      { label: state.reverb.type === "plate" ? "Plate reverb" : "Spring reverb", on: state.reverb.on },
       { label: "Deluxe Reverb · " + (state.amp.channel === "normal" ? "Normal" : "Vibrato"), on: true }
     ];
     const root = document.getElementById("chain");
@@ -1240,12 +943,8 @@
   function renderWhy() {
     const p = currentPreset();
     document.getElementById("why-text").textContent = state.dirty
-      ? "You've changed this from the preset. The chain order is still guitar → EQ → delay → reverb → amp. Reset below if you want the starting point back."
+      ? "You've changed this from the preset. Reset below if you want the starting point back."
       : (state._why || (p && p.why) || "");
-    const stacking = state.reverb.on && state.amp.channel === "vibrato" && (state.amp.vibrato.reverb || 1) > 1
-      && !state._unusedVibrato;
-    const warn = document.getElementById("stack-warn");
-    warn.hidden = !stacking;
   }
 
   function renderGuitar() {
@@ -1275,88 +974,6 @@
         min: k.min, max: k.max, step: k.step,
         get: () => state.guitar[k.id],
         set: (v) => { state.guitar[k.id] = v; markDirty(); }
-      }));
-    });
-  }
-
-  function renderEQ() {
-    const sec = document.getElementById("sec-eq");
-    sec.classList.toggle("bypassed", !state.eq.on);
-    const btn = document.getElementById("eq-bypass");
-    btn.textContent = state.eq.on ? "On" : "Bypass";
-    btn.classList.toggle("on", state.eq.on);
-    btn.setAttribute("aria-pressed", state.eq.on ? "true" : "false");
-    const face = document.getElementById("eq-face");
-    face.innerHTML = "";
-    const row = document.createElement("div");
-    row.className = "faders";
-    EQ_BANDS.forEach((lab, i) => {
-      row.append(makeFader({
-        label: lab,
-        get: () => state.eq.bands[i],
-        set: (v) => { state.eq.bands[i] = v; markDirty(); }
-      }));
-    });
-    row.append(makeFader({
-      label: "Level",
-      level: true,
-      get: () => state.eq.level,
-      set: (v) => { state.eq.level = v; markDirty(); }
-    }));
-    face.append(row);
-  }
-
-  function renderDelay() {
-    const sec = document.getElementById("sec-delay");
-    sec.classList.toggle("bypassed", !state.delay.on);
-    const btn = document.getElementById("delay-bypass");
-    btn.textContent = state.delay.on ? "On" : "Bypass";
-    btn.classList.toggle("on", state.delay.on);
-    btn.setAttribute("aria-pressed", state.delay.on ? "true" : "false");
-    const root = document.getElementById("delay-knobs");
-    root.innerHTML = "";
-    [
-      { id: "time", label: "Time" },
-      { id: "mix", label: "Mix" },
-      { id: "repeats", label: "Repeats" }
-    ].forEach((k) => {
-      root.append(makeDial({
-        kind: "pedal",
-        label: k.label,
-        min: CLOCK_MIN, max: CLOCK_MAX, step: 0.5,
-        get: () => state.delay[k.id],
-        set: (v) => { state.delay[k.id] = v; markDirty(); }
-      }));
-    });
-  }
-
-  function renderReverb() {
-    const sec = document.getElementById("sec-reverb");
-    sec.classList.toggle("bypassed", !state.reverb.on);
-    sec.classList.toggle("plate", state.reverb.type === "plate");
-    document.getElementById("reverb-title").textContent =
-      state.reverb.type === "plate" ? "Plate reverb" : "Spring reverb";
-    const btn = document.getElementById("reverb-bypass");
-    btn.textContent = state.reverb.on ? "On" : "Bypass";
-    btn.classList.toggle("on", state.reverb.on);
-    btn.setAttribute("aria-pressed", state.reverb.on ? "true" : "false");
-    document.querySelectorAll("#reverb-type button").forEach((b) => {
-      b.setAttribute("aria-pressed", b.dataset.type === state.reverb.type ? "true" : "false");
-    });
-    const root = document.getElementById("reverb-knobs");
-    root.innerHTML = "";
-    [
-      { id: "mix", label: "Mix" },
-      { id: "tone", label: "Tone", minLabel: "LO", maxLabel: "HI" },
-      { id: "decay", label: "Decay" }
-    ].forEach((k) => {
-      root.append(makeDial({
-        kind: "pedal",
-        label: k.label,
-        min: CLOCK_MIN, max: CLOCK_MAX, step: 0.5,
-        minLabel: k.minLabel, maxLabel: k.maxLabel,
-        get: () => state.reverb[k.id],
-        set: (v) => { state.reverb[k.id] = v; markDirty(); }
       }));
     });
   }
@@ -1465,40 +1082,11 @@
     renderGuitarPicks();
     renderPresets();
     renderGuitar();
-    renderEQ();
-    renderDelay();
-    renderReverb();
     renderAmp();
     syncChrome();
   }
 
   // ---------- events ----------
-  document.getElementById("eq-bypass").addEventListener("click", () => {
-    state.eq.on = !state.eq.on;
-    markDirty();
-    renderEQ();
-    syncChrome();
-  });
-  document.getElementById("delay-bypass").addEventListener("click", () => {
-    state.delay.on = !state.delay.on;
-    markDirty();
-    renderDelay();
-    syncChrome();
-  });
-  document.getElementById("reverb-bypass").addEventListener("click", () => {
-    state.reverb.on = !state.reverb.on;
-    markDirty();
-    renderReverb();
-    syncChrome();
-  });
-  document.querySelectorAll("#reverb-type button").forEach((b) => {
-    b.addEventListener("click", () => {
-      state.reverb.type = b.dataset.type;
-      markDirty();
-      renderReverb();
-      syncChrome();
-    });
-  });
   document.querySelectorAll("#channel-toggle button").forEach((b) => {
     b.addEventListener("click", () => {
       state.amp.channel = b.dataset.ch;
