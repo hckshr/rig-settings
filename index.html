@@ -618,7 +618,7 @@
         <div class="head">
           <div>
             <h2 class="title">Fender Deluxe Reverb</h2>
-            <p class="sub">Tone Master front panel · Input 1 · Reverb and tremolo (labeled Vibrato) are only on the Vibrato channel</p>
+            <p class="sub">Tone Master front panel · Input 1 · Reverb and tremolo (labeled Vibrato) are only on the Vibrato channel. Reverb and Vibrato settings are tuned for the custom v3 6G15 spring &amp; taper firmware.</p>
           </div>
           <div class="channel-toggle" id="channel-toggle" role="radiogroup" aria-label="Amp channel">
             <button type="button" data-ch="normal">Normal</button>
@@ -642,13 +642,13 @@
       <h2>Rules of thumb</h2>
       <ul>
         <li>Signal order is guitar → graphic EQ → analog delay → reverb pedal → amp. EQ shapes the dry tone first; delay repeats that tone; reverb goes last so the echoes sit in the same space.</li>
-        <li>The Deluxe Reverb's reverb and tremolo live only on the Vibrato channel. The Normal channel is dry, which is when a reverb pedal earns its keep. Don't stack the pedal with the amp's reverb.</li>
+        <li>The Deluxe Reverb's reverb and tremolo live only on the Vibrato channel. The Normal channel is dry, which is when a reverb pedal earns its keep. Don't stack the pedal with the amp's reverb. On this amp the 6G15 spring is clearly audible at Reverb 2, wetter at 3, classic surf drip around 4–5, and very washy from 6 up. Tremolo comes on at Intensity 2; a smooth, deep throb sits around 4–5, and 6–7 is a very deep, choppy throb.</li>
         <li>Fender's tone stack cuts mids, so turning Treble and Bass up mostly adds lows and highs around them. A flatter starting point sits around Treble 2–3 and Bass 1–2. At high volume the amp's own breakup brings the mids back, which is why Treble 10 and Bass 1 can sound mid-forward.</li>
         <li>Set the front-panel volume for the feel you want, then use the rear Output Power switch to set how loud the room gets. Input 1 is full sensitivity; Input 2 is a little quieter and darker (−6 dB).</li>
         <li>A typical 7-band guitar EQ uses 100 Hz, 200 Hz, 400 Hz, 800 Hz, 1.6 kHz, 3.2 kHz, and 6.4 kHz, each ±15 dB, plus a Level slider with the same range. Prefer cutting a band over boosting it, and keep Level near unity unless you want a solo boost.</li>
         <li>On an analog delay, Time sets the gap between repeats, Mix is how loud the echo is, and Repeats is how many times it comes back. High Repeats can take off on their own. Many analog delays top out around 300–600 ms, so the longest settings still aren't huge digital echoes.</li>
-        <li>Spring reverb is splashy and a little metallic — the Deluxe's own sound. Plate is smoother and denser, which is the sound the amp can't do. Mix is how much you hear, Tone is brighter clockwise, Decay is how long the tail lasts.</li>
-        <li>These are starting points. Every amp, speaker, guitar, and pedal differs, so finish by ear. A digital Deluxe may also respond a little differently from a vintage one.</li>
+        <li>The amp's reverb is a 6G15 spring tank: fuller, splashier, and more classic than a plate. Plate is smoother and denser, which is the sound the amp can't do. Mix is how much you hear, Tone is brighter clockwise, Decay is how long the tail lasts.</li>
+        <li>These are starting points. Every amp, speaker, guitar, and pedal differs, so finish by ear. A digital Deluxe may also respond a little differently from a vintage one, and these Reverb and Vibrato numbers assume the custom v3 6G15 spring and taper firmware.</li>
       </ul>
     </section>
     <footer class="site">A public reference page. Custom presets stay in this browser only.</footer>
@@ -725,9 +725,9 @@
       amp: {
         channel: "vibrato",
         normal: null,
-        vibrato: { volume: 3, treble: 6, bass: 4, reverb: 3, speed: null, intensity: null }
+        vibrato: { volume: 3, treble: 6, bass: 4, reverb: 2, speed: null, intensity: null }
       },
-      why: "Stays clean up to about 4 on the volume with single coils. Reverb and tremolo live on the Vibrato channel, so that's the channel for this sound. Leave the reverb pedal off so you aren't stacking two reverbs."
+      why: "Stays clean up to about 4 on the volume with single coils. Reverb 2 is a little of the 6G15 spring tank — clearly audible, still a room around the notes rather than a wash. Reverb and tremolo live on the Vibrato channel, so that's the channel for this sound. Leave the reverb pedal off so you aren't stacking two reverbs."
     },
     {
       id: "edge",
@@ -743,7 +743,7 @@
         normal: null,
         vibrato: { volume: 5, treble: 6, bass: 3, reverb: 2, speed: null, intensity: null }
       },
-      why: "Volume 5 is right where this amp starts to break up when you pick harder. Bass stays at 3 so it doesn't get flubby. A little amp reverb, no pedals — the amp is the sound. Roll the guitar volume back to 6–7 for a punchy clean without touching the amp."
+      why: "Volume 5 is right where this amp starts to break up when you pick harder. Bass stays at 3 so it doesn't get flubby. Reverb 2 is a little of the 6G15 spring, no pedals — the amp is the sound. Roll the guitar volume back to 6–7 for a punchy clean without touching the amp."
     },
     {
       id: "crunch",
@@ -759,7 +759,7 @@
         normal: null,
         vibrato: { volume: 10, treble: 10, bass: 1, reverb: 2, speed: null, intensity: null }
       },
-      why: "Bass on 1 keeps it tight at full volume. At high volume the amp's own breakup brings the mids back, which is why Treble 10 and Bass 1 sounds so mid-forward. If it gets harsh, drop Treble to 8 before touching anything else. Set the front-panel volume for this feel, then use the rear Output Power switch to tame the loudness in the room."
+      why: "Bass on 1 keeps it tight at full volume. At high volume the amp's own breakup brings the mids back, which is why Treble 10 and Bass 1 sounds so mid-forward. Reverb 2 is just a little 6G15 spring so the crunch stays dry enough to sit in a band. If it gets harsh, drop Treble to 8 before touching anything else. Set the front-panel volume for this feel, then use the rear Output Power switch to tame the loudness in the room."
     },
     {
       id: "surf",
@@ -773,9 +773,9 @@
       amp: {
         channel: "vibrato",
         normal: null,
-        vibrato: { volume: 4, treble: 7, bass: 3, reverb: 7, speed: null, intensity: null }
+        vibrato: { volume: 4, treble: 7, bass: 3, reverb: 5, speed: null, intensity: null }
       },
-      why: "This is the amp's own spring, which is the right tool for surf. Reverb past 7 gets washy fast. Keep Bass low so the drip doesn't turn to mud. Leave the reverb pedal off, and pick hard near the bridge."
+      why: "This is the amp's 6G15 spring tank, which is the right tool for surf — fuller and splashier, with the drip coming on as soon as you pick. Classic surf drip sits at Reverb 5; 6 and above gets very washy. Keep Bass low so the drip doesn't turn to mud. Leave the reverb pedal off, and pick hard near the bridge."
     },
     {
       id: "tremolo",
@@ -789,9 +789,9 @@
       amp: {
         channel: "vibrato",
         normal: null,
-        vibrato: { volume: 4, treble: 5, bass: 4, reverb: 3, speed: 3, intensity: 7 }
+        vibrato: { volume: 4, treble: 5, bass: 4, reverb: 2, speed: 3, intensity: 5 }
       },
-      why: "Tremolo — labeled Vibrato on a Deluxe Reverb — is only on this channel. Intensity 7 is a deep throb; Speed 3 is slow. For a faster pulse, try Speed 6–7 with Intensity 5. Let chords ring on the neck pickup."
+      why: "Tremolo — labeled Vibrato on a Deluxe Reverb — is only on this channel. Intensity 5 is a smooth, deep throb; Speed 3 is slow. Intensity 6–7 is a very deep, choppy throb. For a faster pulse, try Speed 6–7 with Intensity 4. Reverb 2 is a little 6G15 spring so the chords don't sound dry. Let chords ring on the neck pickup."
     },
     {
       id: "ambient-slap",
@@ -807,7 +807,7 @@
         normal: { volume: 4, treble: 6, bass: 4 },
         vibrato: null
       },
-      why: "Normal stays dry so the pedals do the space. A single short slap, then a plate — smoother and denser than spring, which is the sound the amp can't do. Reverb last so the echo sits in the plate. If it's harsh, turn Tone down before you decide; if the slap smears, lower Decay or Mix."
+      why: "Normal stays dry so the pedals do the space. A single short slap, then a plate — smoother and denser than the amp's 6G15 spring, which is the sound the amp can't do. Reverb last so the echo sits in the plate. If it's harsh, turn Tone down before you decide; if the slap smears, lower Decay or Mix."
     },
     {
       id: "lead",
@@ -823,7 +823,7 @@
         normal: null,
         vibrato: { volume: 10, treble: 10, bass: 1, reverb: 2, speed: null, intensity: null }
       },
-      why: "EQ first for a mid-hump that cuts through the band, then a short, modest delay so the notes get a little tail. The amp is the same crunchy rhythm setting. Kick the EQ and delay on for the solo and off for rhythm. Pull 6.4 kHz down further if it gets fizzy, and leave the reverb pedal off so you aren't stacking tails."
+      why: "EQ first for a mid-hump that cuts through the band, then a short, modest delay so the notes get a little tail. The amp is the same crunchy rhythm setting, including Reverb 2 on the 6G15 spring. Kick the EQ and delay on for the solo and off for rhythm. Pull 6.4 kHz down further if it gets fizzy, and leave the reverb pedal off so you aren't stacking tails."
     }
   ];
 
